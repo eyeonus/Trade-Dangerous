@@ -11,7 +11,7 @@ from sqlalchemy.orm import sessionmaker, Session  # type: ignore
 from sqlalchemy.pool import NullPool
 
 from .config import DEFAULTS, load_config
-from .paths import resolve_data_dir, resolve_tmp_dir, resolve_db_config_path
+from .paths import resolve_data_dir, resolve_tmp_dir, resolve_db_config_path, get_sqlite_db_path
 
 
 # ---------- config normalization & helpers ----------
@@ -147,10 +147,7 @@ def _make_mariadb_url(cfg: Dict[str, Any]) -> URL:
 
 
 def _make_sqlite_url(cfg: Dict[str, Any]) -> str:
-    data_dir = resolve_data_dir(cfg)
-    # Honour legacy filename
-    filename = str(_get(cfg, "sqlite", "sqlite_filename", "TradeDangerous.db"))
-    db_path = (data_dir / filename).resolve()
+    db_path = get_sqlite_db_path(cfg)
     return f"sqlite+pysqlite:///{db_path.as_posix()}"
 
 
