@@ -2,6 +2,141 @@
 
 <!-- version list -->
 
+## v13.2.3 (2026-12-09)
+
+### Bug Fixes
+
+- Calculate fractional market data age consistently across SQLite and MariaDB
+  ([`cbd2ca9`](https://github.com/eyeonus/Trade-Dangerous/commit/cbd2ca9f96df01abe67a70154ebe7e4214eefc3a))
+
+- Preserve explicitly configured zero values in MariaDB engine settings
+  ([`e11f8f4`](https://github.com/eyeonus/Trade-Dangerous/commit/e11f8f4e5748fa1682cc5ca4fa2e2e4d880ee264))
+
+- Remove undocumented MariaDB sock configuration alias
+  ([`44e262d`](https://github.com/eyeonus/Trade-Dangerous/commit/44e262dc47230593f530be34bb4a8decbbbbd896))
+
+- Standardise INI parser settings across application and tests
+  ([`df489fc`](https://github.com/eyeonus/Trade-Dangerous/commit/df489fc1089355c32e940c4554912fb64b2e2e2c))
+
+- Use canonical SQLite path resolution and default filename
+  ([`6b0651f`](https://github.com/eyeonus/Trade-Dangerous/commit/6b0651f66fd7933cab3bc29438369e2934bc6371))
+
+### Chores
+
+- **deps**: Bump filelock from 3.29.1 to 4.2.1
+  ([#347](https://github.com/eyeonus/Trade-Dangerous/pull/347),
+  [`642340c`](https://github.com/eyeonus/Trade-Dangerous/commit/642340c44393fac7f1bd17ed0d6a638d729648b6))
+
+Bumps [filelock](https://github.com/tox-dev/py-filelock) from 3.29.1 to 4.2.1. - [Release
+  notes](https://github.com/tox-dev/py-filelock/releases) -
+  [Changelog](https://github.com/tox-dev/filelock/blob/main/docs/changelog.rst) -
+  [Commits](https://github.com/tox-dev/py-filelock/compare/3.29.1...4.2.1)
+
+--- updated-dependencies: - dependency-name: filelock dependency-version: 4.2.1
+
+dependency-type: indirect ...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+- **deps**: Bump filelock from 4.2.1 to 4.3.0
+  ([#350](https://github.com/eyeonus/Trade-Dangerous/pull/350),
+  [`32c69c1`](https://github.com/eyeonus/Trade-Dangerous/commit/32c69c11931fde667971d3247745ff41a570e02f))
+
+Bumps [filelock](https://github.com/tox-dev/filelock) from 4.2.1 to 4.3.0. - [Release
+  notes](https://github.com/tox-dev/filelock/releases) -
+  [Changelog](https://github.com/tox-dev/filelock/blob/main/docs/changelog.rst) -
+  [Commits](https://github.com/tox-dev/filelock/compare/4.2.1...4.3.0)
+
+--- updated-dependencies: - dependency-name: filelock dependency-version: 4.3.0
+
+dependency-type: indirect ...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+- **deps**: Bump gitpython from 3.1.62 to 3.2.1
+  ([#346](https://github.com/eyeonus/Trade-Dangerous/pull/346),
+  [`93fed66`](https://github.com/eyeonus/Trade-Dangerous/commit/93fed660c27f7be0bcd801221b250bdc6a1dae32))
+
+Bumps [gitpython](https://github.com/gitpython-developers/GitPython) from 3.1.62 to 3.2.1. -
+  [Release notes](https://github.com/gitpython-developers/GitPython/releases) -
+  [Changelog](https://github.com/gitpython-developers/GitPython/blob/main/doc/source/changes.rst) -
+  [Commits](https://github.com/gitpython-developers/GitPython/compare/3.1.62...3.2.1)
+
+--- updated-dependencies: - dependency-name: gitpython dependency-version: 3.2.1
+
+dependency-type: indirect ...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+- **deps**: Bump lxml-html-clean from 0.4.5 to 0.4.7
+  ([#349](https://github.com/eyeonus/Trade-Dangerous/pull/349),
+  [`5cce347`](https://github.com/eyeonus/Trade-Dangerous/commit/5cce347ca6cd9e73320f95d545f6d85363004a8c))
+
+Bumps [lxml-html-clean](https://github.com/fedora-python/lxml_html_clean) from 0.4.5 to 0.4.7. -
+  [Changelog](https://github.com/fedora-python/lxml_html_clean/blob/main/CHANGES.rst) -
+  [Commits](https://github.com/fedora-python/lxml_html_clean/compare/0.4.5...0.4.7)
+
+--- updated-dependencies: - dependency-name: lxml-html-clean dependency-version: 0.4.7
+
+dependency-type: indirect ...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+- **deps**: Bump virtualenv from 21.7.13 to 21.14.13
+  ([#345](https://github.com/eyeonus/Trade-Dangerous/pull/345),
+  [`45cd629`](https://github.com/eyeonus/Trade-Dangerous/commit/45cd629e5b1a01841f698f5c179656e607f9d167))
+
+Bumps [virtualenv](https://github.com/pypa/virtualenv) from 21.7.13 to 21.14.13. - [Release
+  notes](https://github.com/pypa/virtualenv/releases) -
+  [Changelog](https://github.com/pypa/virtualenv/blob/main/docs/changelog.rst) -
+  [Commits](https://github.com/pypa/virtualenv/compare/21.7.13...21.14.13)
+
+--- updated-dependencies: - dependency-name: virtualenv dependency-version: 21.14.13
+
+dependency-type: indirect ...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+- **deps-dev**: Bump pylint from 4.0.5 to 4.0.9
+  ([#348](https://github.com/eyeonus/Trade-Dangerous/pull/348),
+  [`d3dc567`](https://github.com/eyeonus/Trade-Dangerous/commit/d3dc5673e72380ee365c8db3db2b06b834d65a34))
+
+Bumps [pylint](https://github.com/pylint-dev/pylint) from 4.0.5 to 4.0.9. - [Release
+  notes](https://github.com/pylint-dev/pylint/releases) -
+  [Commits](https://github.com/pylint-dev/pylint/compare/v4.0.5...v4.0.9)
+
+--- updated-dependencies: - dependency-name: pylint dependency-version: 4.0.9
+
+dependency-type: direct:development ...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+### Performance Improvements
+
+- Skip advisory lock diagnostic queries when diagnostics are disabled
+  ([`96388c0`](https://github.com/eyeonus/Trade-Dangerous/commit/96388c0044e5c08a90d7664b337181e6d18b95ec))
+
+### Testing
+
+- Isolate command ambiguity test from registered commands
+  ([`064dfc5`](https://github.com/eyeonus/Trade-Dangerous/commit/064dfc56f2f73793e51df4405c60b9984627fb61))
+
+- Verify advisory lock behaviour with diagnostics enabled and disabled
+  ([`210ce38`](https://github.com/eyeonus/Trade-Dangerous/commit/210ce3852ea7b38e829edfb14fee1b183dc90fcb))
+
+
 ## v13.2.2 (2026-10-21)
 
 ### Bug Fixes
