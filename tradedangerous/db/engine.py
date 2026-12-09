@@ -185,11 +185,11 @@ def make_engine_from_config(cfg_or_path: configparser.ConfigParser | Mapping[str
     
     if backend == "mariadb":
         url = _make_mariadb_url(cfg)
-        connect_timeout = _get_int(cfg, "engine", "connect_timeout", 10) or 10
-        pool_size    = _get_int(cfg, "engine", "pool_size", 10) or 10
-        max_overflow = _get_int(cfg, "engine", "max_overflow", 20) or 20
-        pool_timeout = _get_int(cfg, "engine", "pool_timeout", 30) or 30
-        pool_recycle = _get_int(cfg, "engine", "pool_recycle", 1800) or 1800
+        connect_timeout = _get_int(cfg, "engine", "connect_timeout", 10)
+        pool_size    = _get_int(cfg, "engine", "pool_size", 10)
+        max_overflow = _get_int(cfg, "engine", "max_overflow", 20)
+        pool_timeout = _get_int(cfg, "engine", "pool_timeout", 30)
+        pool_recycle = _get_int(cfg, "engine", "pool_recycle", 1800)
 
         socket = str(_get(cfg, "mariadb", "socket", "") or "").strip()
         connect_args: Dict[str, Any] = {"connect_timeout": connect_timeout}
