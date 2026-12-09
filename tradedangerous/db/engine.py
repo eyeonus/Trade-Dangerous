@@ -117,8 +117,6 @@ def _make_mariadb_url(cfg: Dict[str, Any]) -> URL:
     drivername = "mariadb+" + driver if driver == "mariadbconnector" else "mysql+" + driver
 
     socket = str(_get(cfg, "mariadb", "socket", "") or "").strip()
-    if not socket:
-        socket = str(_get(cfg, "mariadb", "sock", "") or "").strip()
 
     host = str(_get(cfg, "mariadb", "host", "127.0.0.1") or "").strip()
     port = _get_int(cfg, "mariadb", "port", 3306)
@@ -234,8 +232,6 @@ def make_engine_from_config(cfg_or_path: configparser.ConfigParser | Mapping[str
         redacted = _redact(str(url))
         if backend == "mariadb":
             socket = str(_get(cfg, "mariadb", "socket", "") or "").strip()
-            if not socket:
-                socket = str(_get(cfg, "mariadb", "sock", "") or "").strip()
             if socket:
                 redacted = f"{redacted} (unix_socket={socket})"
         engine._td_redacted_url = redacted  # type: ignore[attr-defined]  # noqa: SLF001
