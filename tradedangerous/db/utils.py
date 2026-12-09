@@ -604,11 +604,11 @@ def get_foreign_keys(session: Session, table_name: str) -> list[dict[str, Any]]:
 def age_in_days(session: Session, column: ClauseElement) -> ClauseElement:
     """
     Return a dialect-safe SQLAlchemy expression that yields the age of `column`
-    (a DATETIME/TIMESTAMP) in **whole days** relative to the database's current date.
+    (a DATETIME/TIMESTAMP) in fractional days for SQLite and MariaDB/MySQL.
     
     Dialect mappings:
-      * SQLite    →  julianday(CURRENT_DATE) - julianday(column)
-      * MySQL/MariaDB → TIMESTAMPDIFF(DAY, column, CURRENT_DATE())
+      * SQLite    →  julianday() - julianday(column)
+      * MySQL/MariaDB → TIMESTAMPDIFF(SECOND, column, UTC_TIMESTAMP()) / 86400.0
       * Others    →  DATE(NOW()) - DATE(column)   (best-effort integer days)
     
     Notes:
@@ -623,9 +623,8 @@ def age_in_days(session: Session, column: ClauseElement) -> ClauseElement:
         return func.julianday() - func.julianday(column)
     
     if dialect in ("mysql", "mariadb"):
-        # TIMESTAMPDIFF returns an integer number of DAY boundaries crossed.
-        # Use CURRENT_DATE() to avoid time-of-day skew.
-        return func.timestampdiff(text("DAY"), column, func.current_date())
+        # Calculate elapsed seconds in UTC and convert to fractional days.
+        return func.timestampdiff(text("SECOND"), column, func.utc_timestamp()) / 86400.0
     
     # Fallback (e.g., PostgreSQL, etc.): integer days between dates
     # DATE(NOW()) - DATE(column) yields an integer in many SQL dialects.
