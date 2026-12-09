@@ -283,34 +283,36 @@ def station_advisory_lock(
         
         attempt = 0
         while attempt < max_retries:
-            conn_id = _connection_id(s)
-            used_by = _is_used_lock(s, key)
-            
-            _diag_write(
-                {
-                    "event": "station_lock_attempt",
-                    "dialect": dialect,
-                    "station_id": int(station_id),
-                    "lock_key": key,
-                    "attempt": int(attempt + 1),
-                    "conn_id": conn_id,
-                    "lock_used_by_conn_id": used_by,
-                }
-            )
-            
-            if acquire_station_lock(s, station_id, timeout_seconds):
-                got = True
-                acquired_conn_id = _connection_id(s) or conn_id
+            if _DIAG_ENABLED:
+                conn_id = _connection_id(s)
+                used_by = _is_used_lock(s, key)
+                
                 _diag_write(
                     {
-                        "event": "station_lock_acquired",
+                        "event": "station_lock_attempt",
                         "dialect": dialect,
                         "station_id": int(station_id),
                         "lock_key": key,
                         "attempt": int(attempt + 1),
-                        "conn_id": acquired_conn_id,
+                        "conn_id": conn_id,
+                        "lock_used_by_conn_id": used_by,
                     }
                 )
+            
+            if acquire_station_lock(s, station_id, timeout_seconds):
+                got = True
+                if _DIAG_ENABLED:
+                    acquired_conn_id = _connection_id(s) or conn_id
+                    _diag_write(
+                        {
+                            "event": "station_lock_acquired",
+                            "dialect": dialect,
+                            "station_id": int(station_id),
+                            "lock_key": key,
+                            "attempt": int(attempt + 1),
+                            "conn_id": acquired_conn_id,
+                        }
+                    )
                 
                 break
             
@@ -318,20 +320,21 @@ def station_advisory_lock(
             attempt += 1
         
         if not got:
-            used_by = _is_used_lock(s, key)
-            proc = _processlist_row(s, used_by) if used_by is not None else None
-            _diag_write(
-                {
-                    "event": "station_lock_giveup",
-                    "dialect": dialect,
-                    "station_id": int(station_id),
-                    "lock_key": key,
-                    "attempts": int(max_retries),
-                    "conn_id": _connection_id(s),
-                    "lock_used_by_conn_id": used_by,
-                    "lock_holder_processlist": proc,
-                }
-            )
+            if _DIAG_ENABLED:
+                used_by = _is_used_lock(s, key)
+                proc = _processlist_row(s, used_by) if used_by is not None else None
+                _diag_write(
+                    {
+                        "event": "station_lock_giveup",
+                        "dialect": dialect,
+                        "station_id": int(station_id),
+                        "lock_key": key,
+                        "attempts": int(max_retries),
+                        "conn_id": _connection_id(s),
+                        "lock_used_by_conn_id": used_by,
+                        "lock_holder_processlist": proc,
+                    }
+                )
             
             yield None
             return
@@ -342,31 +345,33 @@ def station_advisory_lock(
         if s.in_transaction():
             s.commit()
         
-        _diag_write(
-            {
-                "event": "station_lock_post_commit",
-                "dialect": dialect,
-                "station_id": int(station_id),
-                "lock_key": key,
-                "acquired_conn_id": acquired_conn_id,
-                "conn_id_now": _connection_id(s),
-                "lock_used_by_conn_id_now": _is_used_lock(s, key),
-            }
-        )
+        if _DIAG_ENABLED:
+            _diag_write(
+                {
+                    "event": "station_lock_post_commit",
+                    "dialect": dialect,
+                    "station_id": int(station_id),
+                    "lock_key": key,
+                    "acquired_conn_id": acquired_conn_id,
+                    "conn_id_now": _connection_id(s),
+                    "lock_used_by_conn_id_now": _is_used_lock(s, key),
+                }
+            )
     
     except Exception as e:
-        _diag_write(
-            {
-                "event": "station_lock_exception",
-                "dialect": dialect,
-                "station_id": int(station_id),
-                "lock_key": key,
-                "acquired_conn_id": acquired_conn_id,
-                "conn_id_now": _connection_id(s),
-                "lock_used_by_conn_id_now": _is_used_lock(s, key),
-                "error": repr(e),
-            }
-        )
+        if _DIAG_ENABLED:
+            _diag_write(
+                {
+                    "event": "station_lock_exception",
+                    "dialect": dialect,
+                    "station_id": int(station_id),
+                    "lock_key": key,
+                    "acquired_conn_id": acquired_conn_id,
+                    "conn_id_now": _connection_id(s),
+                    "lock_used_by_conn_id_now": _is_used_lock(s, key),
+                    "error": repr(e),
+                }
+            )
         
         if s.in_transaction():
             try:
@@ -377,43 +382,45 @@ def station_advisory_lock(
     
     finally:
         if got:
-            release_conn_id = _connection_id(s)
+            release_conn_id = _connection_id(s) if _DIAG_ENABLED else None
             release_result = None
             try:
                 row = s.execute(_SQL_RELEASE_LOCK, {"k": key}).first()
                 if row:
                     release_result = row[0]
             except Exception as e:
+                if _DIAG_ENABLED:
+                    _diag_write(
+                        {
+                            "event": "station_lock_release_failed",
+                            "dialect": dialect,
+                            "station_id": int(station_id),
+                            "lock_key": key,
+                            "acquired_conn_id": acquired_conn_id,
+                            "release_conn_id": release_conn_id,
+                            "error": repr(e),
+                        }
+                    )
+            
+            if _DIAG_ENABLED:
+                used_after = _is_used_lock(s, key)
+                leak = used_after is not None
+                proc = _processlist_row(s, used_after) if used_after is not None else None
+                
                 _diag_write(
                     {
-                        "event": "station_lock_release_failed",
+                        "event": "station_lock_release",
                         "dialect": dialect,
                         "station_id": int(station_id),
                         "lock_key": key,
                         "acquired_conn_id": acquired_conn_id,
                         "release_conn_id": release_conn_id,
-                        "error": repr(e),
+                        "release_result": release_result,
+                        "lock_used_by_conn_id_after": used_after,
+                        "leaked": leak,
+                        "lock_holder_processlist_after": proc,
                     }
                 )
-            
-            used_after = _is_used_lock(s, key)
-            leak = used_after is not None
-            proc = _processlist_row(s, used_after) if used_after is not None else None
-            
-            _diag_write(
-                {
-                    "event": "station_lock_release",
-                    "dialect": dialect,
-                    "station_id": int(station_id),
-                    "lock_key": key,
-                    "acquired_conn_id": acquired_conn_id,
-                    "release_conn_id": release_conn_id,
-                    "release_result": release_result,
-                    "lock_used_by_conn_id_after": used_after,
-                    "leaked": leak,
-                    "lock_holder_processlist_after": proc,
-                }
-            )
         
         try:
             s.close()
