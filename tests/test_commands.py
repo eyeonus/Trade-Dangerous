@@ -1,6 +1,8 @@
 #! /usr/bin/env python
 # pytest
 
+from types import SimpleNamespace
+
 import pytest
 
 from tradedangerous import commands
@@ -48,9 +50,15 @@ class TestCommands:
         assert 'run' in usage
         assert f'  {prog} ' in usage
     
-    def test_reports_ambiguous_abbreviation(self, cmd):
-        with pytest.raises(CommandLineError, match="Ambiguous command, 's'"):
-            cmd.parse([prog, 's'])
+    def test_reports_ambiguous_abbreviation(self, cmd, monkeypatch):
+        stub = SimpleNamespace(help='Test command')
+        monkeypatch.setattr(commands, 'commandIndex', {
+            'alpha': stub,
+            'alphabet': stub,
+        })
+        
+        with pytest.raises(CommandLineError, match="Ambiguous command, 'a', could match: alpha, alphabet"):
+            cmd.parse([prog, 'a'])
     
     def test_injects_tdrc_for_selected_command(self, cmd, monkeypatch, tmp_path):
         tdrc = tmp_path / '.tdrc_local'
