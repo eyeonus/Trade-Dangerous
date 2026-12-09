@@ -10,7 +10,7 @@ from sqlalchemy.engine import Engine, URL
 from sqlalchemy.orm import sessionmaker, Session  # type: ignore
 from sqlalchemy.pool import NullPool
 
-from .config import DEFAULTS, load_config
+from .config import CONFIG_PARSER_KWARGS, DEFAULTS, load_config
 from .paths import resolve_data_dir, resolve_tmp_dir, resolve_db_config_path, get_sqlite_db_path
 
 
@@ -27,7 +27,7 @@ def _ensure_default_config_file(target_path: Path | None) -> Path | None:
         return target_path
     # Build from DEFAULTS
     target_path.parent.mkdir(parents=True, exist_ok=True)
-    cp = configparser.ConfigParser()
+    cp = configparser.ConfigParser(**CONFIG_PARSER_KWARGS)
     for section, mapping in DEFAULTS.items():
         cp[section] = {}
         if isinstance(mapping, Mapping):
@@ -54,7 +54,7 @@ def _cfg_to_dict(cfg: configparser.ConfigParser | Mapping[str, Any] | str | os.P
     if isinstance(cfg, (str, os.PathLike)):
         p = Path(cfg)
         if p.exists():
-            cp = configparser.ConfigParser()
+            cp = configparser.ConfigParser(**CONFIG_PARSER_KWARGS)
             with p.open("r", encoding="utf-8") as fh:
                 cp.read_file(fh)
             return _cfg_to_dict(cp)

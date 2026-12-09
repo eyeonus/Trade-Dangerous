@@ -6,6 +6,8 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
+from tradedangerous.db.config import CONFIG_PARSER_KWARGS
+
 @pytest.fixture(autouse=True)
 def restore_bootstrap_env():
     keys = ('TD_DB_CONFIG', 'TD_DATA', 'TD_TMP')
@@ -94,7 +96,7 @@ def test_bootstrap_runtime_packaged_sets_env_and_creates_paths(bootstrap_module,
     assert sys.modules['os'].environ['TD_DATA'] == str(app_root / 'data')
     assert sys.modules['os'].environ['TD_TMP'] == str(app_root / 'tmp')
     
-    cfg = configparser.ConfigParser()
+    cfg = configparser.ConfigParser(**CONFIG_PARSER_KWARGS)
     cfg.read(app_root / 'db_config.ini', encoding='utf-8')
     assert cfg.get('database', 'backend') == 'sqlite'
     assert cfg.get('sqlite', 'sqlite_filename') == 'TradeDangerous.db'
@@ -131,7 +133,7 @@ def test_write_packaged_config_writes_expected_sections(bootstrap_module, tmp_pa
     
     bootstrap_module._write_packaged_config(cfg_path, data_dir, tmp_dir)
     
-    cfg = configparser.ConfigParser()
+    cfg = configparser.ConfigParser(**CONFIG_PARSER_KWARGS)
     cfg.read(cfg_path, encoding='utf-8')
     assert cfg.sections() == ['database', 'sqlite', 'paths']
     assert cfg.get('database', 'backend') == 'sqlite'

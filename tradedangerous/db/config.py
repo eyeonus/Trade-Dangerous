@@ -42,7 +42,7 @@ except Exception:
 # ---------------------------------------------------------------------------
 
 # Hardened parser: allow inline comments and disable interpolation
-CFG_KW = {"inline_comment_prefixes": (";", "#"), "interpolation": None}
+CONFIG_PARSER_KWARGS = {"inline_comment_prefixes": (";", "#"), "interpolation": None}
 
 def _parse_bool(s: str) -> bool:
     return str(s).strip().lower() in {"1", "true", "yes", "on"}
@@ -98,7 +98,7 @@ def load_config(path: str | Path | None = None) -> Dict[str, Any]:
     result: Dict[str, Any] = {k: (v.copy() if isinstance(v, dict) else v) for k, v in DEFAULTS.items()}
     
     if cfg_path:
-        parser = configparser.ConfigParser(**CFG_KW)
+        parser = configparser.ConfigParser(**CONFIG_PARSER_KWARGS)
         with cfg_path.open("r", encoding="utf-8") as fh:
             parser.read_file(fh)
         for section in parser.sections():

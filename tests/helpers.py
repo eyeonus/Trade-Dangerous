@@ -11,6 +11,7 @@ import typing
 import pytest
 
 from tradedangerous import fs, TradeEnv
+from tradedangerous.db.config import CONFIG_PARSER_KWARGS
 
 _ROOT = os.path.abspath(os.path.dirname(__file__))
 _DEBUG = 5
@@ -27,7 +28,7 @@ def _copy_fixture_pack(src: Path, dst: Path) -> None:
             shutil.copy2(entry, dst / entry.name)
 
 def _write_db_config(cfg_path: Path, data_dir: Path, tmp_dir: Path) -> None:
-    cp = configparser.ConfigParser()
+    cp = configparser.ConfigParser(**CONFIG_PARSER_KWARGS)
     cp["database"] = {"backend": "sqlite"}
     cp["sqlite"] = {"sqlite_filename": "TradeDangerous.db"}
     cp["paths"] = {

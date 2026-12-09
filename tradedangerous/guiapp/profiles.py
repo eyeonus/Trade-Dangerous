@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
+from tradedangerous.db.config import CONFIG_PARSER_KWARGS
 from tradedangerous.db.paths import resolve_data_dir, resolve_db_config_path
 
 GUI_STATE_FILENAME = 'tradegui_state.json'
@@ -325,7 +326,7 @@ def _read_db_config() -> configparser.ConfigParser | None:
     if not cfg_path.exists():
         return None
     
-    cfg = configparser.ConfigParser()
+    cfg = configparser.ConfigParser(**CONFIG_PARSER_KWARGS)
     cfg.read(cfg_path, encoding='utf-8')
     return cfg
 
