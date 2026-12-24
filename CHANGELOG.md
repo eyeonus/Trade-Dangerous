@@ -2,6 +2,37 @@
 
 <!-- version list -->
 
+## v13.2.4 (2026-12-24)
+
+### Bug Fixes
+
+- **gui**: Restore browser mode functionality and clarify support status
+  ([`7c85d56`](https://github.com/eyeonus/Trade-Dangerous/commit/7c85d56d8bc1e04d67cfe9aa2414aa483263cb97))
+
+Fix browser/server mode and update CLI help to identify native desktop mode as the supported default
+  and browser mode as experimental and unsupported.
+
+Fixes #352
+
+### Chores
+
+- **deps**: Bump docutils from 0.23 to 0.23.1
+  ([#351](https://github.com/eyeonus/Trade-Dangerous/pull/351),
+  [`1395938`](https://github.com/eyeonus/Trade-Dangerous/commit/1395938e822c7b104134250eda9de82ba8beff3f))
+
+Bumps [docutils](https://github.com/rtfd/recommonmark) from 0.23 to 0.23.1. -
+  [Changelog](https://github.com/readthedocs/recommonmark/blob/master/CHANGELOG.md) -
+  [Commits](https://github.com/rtfd/recommonmark/commits)
+
+--- updated-dependencies: - dependency-name: docutils dependency-version: 0.23.1
+
+dependency-type: indirect ...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+
 ## v13.2.3 (2026-12-09)
 
 ### Bug Fixes
