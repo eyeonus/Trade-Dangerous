@@ -552,29 +552,35 @@ def build_arg_parser() -> argparse.ArgumentParser:
         '--native',
         dest='native',
         action='store_true',
-        help='Run NiceGUI in native window mode.',
-    )
-    mode_group.add_argument(
-        '--browser',
-        dest='native',
-        action='store_false',
-        help='Run NiceGUI in browser/server mode.',
+        help=(
+            'Run Trade Dangerous in a native desktop window. '
+            'This is our default supported configuration.'
+        ),
     )
     parser.set_defaults(native=True)
     parser.add_argument(
         '--host',
         default='127.0.0.1',
-        help='Host/interface to bind when starting the local NiceGUI server.',
+        help='Host address or interface to bind to (default: %(default)s).',
     )
     parser.add_argument(
         '--port',
         type=_parse_port_arg,
         default=None,
         help=(
-            'Port for the local NiceGUI server. Must be between 8000 and 8999; '
-            'overrides the saved setting for this launch only. When omitted, '
-            'Trade Dangerous tries 8542 first and then falls back to a random '
-            'local port.'
+            'Port to listen on (8000-8999). Overrides the saved setting '
+            'for this launch only. If no port is specified or saved, '
+            'Trade Dangerous tries 8542 before selecting a random available port.'
+        ),
+    )
+    mode_group.add_argument(
+        '--browser',
+        dest='native',
+        action='store_false',
+        help=(
+            'Run Trade Dangerous in browser/server mode. Experimental, '
+            'unsupported and intended for maintainer use only. '
+            'Use at your own risk.'
         ),
     )
     return parser
@@ -614,7 +620,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             reload=False,
             title='Trade Dangerous',
             favicon=favicon,
-            window_size=(1550, 1000),
+            window_size=(1550, 1000) if args.native else None,
+            show=False,
         )
     finally:
         _restore_native_activate_shim()
